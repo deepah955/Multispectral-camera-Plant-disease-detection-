@@ -1,0 +1,179 @@
+{
+  "timestamp": "2026-03-09T11:45:01.680472",
+  "total_area_scanned": 428600,
+  "hotspots_detected": 20,
+  "hotspots_verified": 20,
+  "disease_distribution": {
+    "Healthy": 15,
+    "Early_Stress": 5
+  },
+  "severity_distribution": {
+    "Low": 15,
+    "Medium": 5,
+    "High": 0,
+    "Critical": 0
+  },
+  "treatment_zones": [
+    {
+      "hotspot_id": 1,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 1.0,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 81,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9539273381233215,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 89,
+      "disease": "Early_Stress",
+      "severity": 0.3333333333333333,
+      "confidence": 0.7006186246871948,
+      "treatment": "Apply foliar micronutrient spray. Increase irrigation monitoring. Schedule follow-up scan in 3-5 days.",
+      "priority": "MEDIUM"
+    },
+    {
+      "hotspot_id": 87,
+      "disease": "Early_Stress",
+      "severity": 0.3333333333333333,
+      "confidence": 0.9789807200431824,
+      "treatment": "Apply foliar micronutrient spray. Increase irrigation monitoring. Schedule follow-up scan in 3-5 days.",
+      "priority": "MEDIUM"
+    },
+    {
+      "hotspot_id": 56,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.956653892993927,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 64,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9950072765350342,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 2,
+      "disease": "Early_Stress",
+      "severity": 0.3333333333333333,
+      "confidence": 0.9992940425872803,
+      "treatment": "Apply foliar micronutrient spray. Increase irrigation monitoring. Schedule follow-up scan in 3-5 days.",
+      "priority": "MEDIUM"
+    },
+    {
+      "hotspot_id": 73,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9998965263366699,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 20,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9447065591812134,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 91,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9999918937683105,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 114,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9983081817626953,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 72,
+      "disease": "Early_Stress",
+      "severity": 0.3333333333333333,
+      "confidence": 0.9804514050483704,
+      "treatment": "Apply foliar micronutrient spray. Increase irrigation monitoring. Schedule follow-up scan in 3-5 days.",
+      "priority": "MEDIUM"
+    },
+    {
+      "hotspot_id": 123,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9946188926696777,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 92,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9994165897369385,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 61,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9992722868919373,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 6,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9991565942764282,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 40,
+      "disease": "Early_Stress",
+      "severity": 0.3333333333333333,
+      "confidence": 1.0,
+      "treatment": "Apply foliar micronutrient spray. Increase irrigation monitoring. Schedule follow-up scan in 3-5 days.",
+      "priority": "MEDIUM"
+    },
+    {
+      "hotspot_id": 39,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9999984502792358,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 18,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.987028956413269,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    },
+    {
+      "hotspot_id": 118,
+      "disease": "Healthy",
+      "severity": 0.0,
+      "confidence": 0.9943185448646545,
+      "treatment": "No treatment required. Continue regular monitoring.",
+      "priority": "LOW"
+    }
+  ],
+  "risk_assessment": "LOW - Continue regular monitoring"
+}

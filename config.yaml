@@ -1,0 +1,197 @@
+# =============================================================================
+# ARC Multispectral UAV-UGV Plant Disease Detection Configuration
+# =============================================================================
+
+# --- Paths ---
+paths:
+  train_images: "Paddy_Dataset/train/images"
+  train_labels: "Paddy_Dataset/train/labels"
+  test_images: "Paddy_Dataset/test/images"
+  test_labels: "Paddy_Dataset/test/labels"
+  output_dir: "outputs"
+  checkpoint_dir: "checkpoints"
+  logs_dir: "logs"
+
+# --- Dataset Configuration ---
+dataset:
+  # Patch extraction for 3D CNN
+  patch_size: 64
+  # Number of spectral bands in the pseudo-multispectral cube
+  # RGB(3) + synthetic bands: NDVI, NDRE_approx, GNDVI, SAVI, ExG, ExR, VARI, GLI = 11 total
+  n_bands: 11
+  # Number of output classes:
+  # 0=Healthy, 1=Early_Stress, 2=Moderate_Disease, 3=Severe_Disease
+  n_classes: 4
+  class_names:
+    - "Healthy"
+    - "Early_Stress"
+    - "Moderate_Disease"
+    - "Severe_Disease"
+  # Severity levels estimated from annotation density
+  severity_thresholds:
+    healthy: 0        # 0 annotations
+    early_stress: 3   # 1-3 annotations
+    moderate: 8       # 4-8 annotations
+    severe: 100       # 9+ annotations
+  # Image dimensions
+  image_width: 1150
+  image_height: 850
+  # Validation split from training set
+  val_split: 0.15
+  # Workers for data loading
+  num_workers: 4
+
+# --- Preprocessing ---
+preprocessing:
+  # Radiometric calibration gain & bias (identity for RGB)
+  radiometric_gain: 1.0
+  radiometric_bias: 0.0
+  # Illumination normalization method: 'histogram_eq', 'clahe', 'white_balance'
+  illumination_method: "clahe"
+  clahe_clip_limit: 2.0
+  clahe_grid_size: 8
+  # Noise filtering
+  noise_filter: "bilateral"  # 'gaussian', 'bilateral', 'nlm'
+  bilateral_d: 9
+  bilateral_sigma_color: 75
+  bilateral_sigma_space: 75
+  # Spectral normalization
+  normalization: "minmax"  # 'minmax', 'standardize', 'l2'
+
+# --- Vegetation Indices ---
+vegetation_indices:
+  compute_ndvi: true
+  compute_ndre: true
+  compute_gndvi: true
+  compute_savi: true
+  savi_L: 0.5
+  compute_exg: true
+  compute_exr: true
+  compute_vari: true
+  compute_gli: true
+
+# --- Model Architecture ---
+model:
+  name: "SpectralSpatial3DCNN"
+  # 3D CNN blocks
+  block1_channels: 32
+  block2_channels: 64
+  block3_channels: 128
+  # Spectral attention
+  use_spectral_attention: true
+  attention_reduction: 4
+  # Residual connections
+  use_residual: true
+  # Dense layers
+  fc1_size: 512
+  fc2_size: 256
+  dropout_rate: 0.5
+  # Multi-scale
+  use_multiscale: true
+  scales: [32, 64]
+
+# --- Training ---
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  # Scheduler
+  scheduler: "cosine"
+  warmup_epochs: 5
+  min_lr: 0.00001
+  # Early stopping
+  early_stopping_patience: 15
+  # Loss function
+  loss: "focal"
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  label_smoothing: 0.1
+  # Data augmentation
+  augmentation:
+    random_flip: true
+    random_rotation: true
+    rotation_degrees: 30
+    brightness_variation: 0.2
+    spectral_noise: 0.05
+    mixup_alpha: 0.2
+    cutmix_alpha: 1.0
+    use_mixup: true
+    use_cutmix: true
+  # Cross validation
+  k_folds: 5
+  use_kfold: false  # Set to true for full K-fold validation
+  # Device
+  device: "auto"  # 'auto', 'cuda', 'cpu'
+
+# --- Evaluation ---
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "confusion_matrix"
+  # Segmentation metrics (for heatmap evaluation)
+  segmentation_metrics:
+    - "iou"
+    - "dice"
+  # Benchmark baselines
+  run_baselines: true
+  baselines:
+    - "random_forest"
+    - "svm"
+    - "cnn2d"
+
+# --- UAV-UGV Workflow ---
+uav_ugv:
+  # UAV scanning parameters
+  uav:
+    scan_altitude_m: 30
+    overlap_percent: 70
+    stress_threshold_ndvi: 0.4
+    stress_threshold_ndre: 0.3
+    hotspot_min_area_m2: 5.0
+    max_hotspots: 20
+  # UGV verification
+  ugv:
+    approach_distance_m: 0.5
+    capture_resolution: "high"  # 'high', 'medium'
+    verification_confidence: 0.85
+  # Priority ranking
+  priority:
+    method: "weighted_score"
+    stress_weight: 0.4
+    area_weight: 0.3
+    proximity_weight: 0.3
+
+# --- Edge Deployment ---
+deployment:
+  # Model optimization
+  optimize_onnx: true
+  optimize_tensorrt: false  # Requires TensorRT installation
+  quantization: "dynamic"  # 'none', 'dynamic', 'static', 'int8'
+  pruning: false
+  # Latency target
+  max_latency_ms: 1000
+  # Target platforms
+  target_platform: "gpu"  # 'gpu', 'jetson', 'edge_tpu', 'cpu'
+
+# --- Reporting ---
+reporting:
+  generate_html_report: true
+  save_confusion_matrix: true
+  save_roc_curves: true
+  save_severity_heatmaps: true
+  save_gps_annotations: true
+
+# --- Temporal Analysis (Patent Claim 6) ---
+temporal:
+  simulation_mode: true
+  num_weeks: 3
+  spread_factor: 1.5
+  severity_increase: 0.2
+  forecast_days: 7
+  output_dir: "outputs/temporal"

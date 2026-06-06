@@ -1,0 +1,46 @@
+======================================================================
+PERFORMANCE BENCHMARK REPORT
+Generated: 2026-03-09 11:45:12
+======================================================================
+
+1. 3D CNN MODEL RESULTS
+----------------------------------------
+  Accuracy                  0.9005
+  F1 (Macro)                0.6347
+  Precision                 0.6711
+  Recall                    0.6143
+  ROC-AUC                   nan
+  Inference (ms)            28.3402
+
+2. PER-CLASS PERFORMANCE
+----------------------------------------
+  Healthy:
+    precision            0.9304
+    recall               0.9627
+    f1                   0.9463
+  Early_Stress:
+    precision            0.4118
+    recall               0.2658
+    f1                   0.3231
+
+3. BASELINE COMPARISON
+----------------------------------------
+  RANDOM_FOREST: Acc=0.8857, F1=0.4697
+  SVM: Acc=0.8744, F1=0.5932
+
+4. TRAINING CONFIGURATION
+----------------------------------------
+  Optimizer: adamw
+  Learning Rate: 0.001
+  Batch Size: 16
+  Epochs: 2
+  Loss: focal
+
+5. PATENT-STRENGTHENING ELEMENTS
+----------------------------------------
+  [Y] UAV-UGV cooperative disease detection workflow
+  [Y] Spectral-spatial early stress detection using red-edge shift
+  [Y] Adaptive spectral band attention weighting
+  [Y] Severity prediction from spectral degradation patterns
+  [Y] Multi-resolution fusion (canopy + leaf level)
+  [Y] Edge AI real-time precision agriculture system

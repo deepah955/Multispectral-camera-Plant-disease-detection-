@@ -1,0 +1,48 @@
+{
+  "historical": [
+    {
+      "timestamp": "2026-02-23T11:45:11.653807",
+      "infected_area_ratio": 0.4119549872122762,
+      "mean_severity": 0.5380352139472961,
+      "hotspot_count": 20
+    },
+    {
+      "timestamp": "2026-03-02T11:45:11.653807",
+      "infected_area_ratio": 0.5239028132992327,
+      "mean_severity": 0.6055122017860413,
+      "hotspot_count": 20
+    },
+    {
+      "timestamp": "2026-03-09T11:45:11.653807",
+      "infected_area_ratio": 0.6812644501278773,
+      "mean_severity": 0.6235580444335938,
+      "hotspot_count": 20
+    }
+  ],
+  "analysis": {
+    "timestamps": [
+      "2026-03-02T11:45:11.653807",
+      "2026-03-09T11:45:11.653807"
+    ],
+    "daily_spread_velocity": [
+      0.015992546583850933,
+      0.02248023383266351
+    ],
+    "severity_increase_rate": [
+      0.009639569691249303,
+      0.0025779775210789274
+    ],
+    "total_progression": {
+      "period_days": 14,
+      "avg_daily_spread": 0.01923639020825722,
+      "total_area_increase": 0.2693094629156011
+    }
+  },
+  "forecast": {
+    "forecast_date": "2026-03-16",
+    "predicted_infected_area": 0.8159191815856779,
+    "estimated_days_to_critical_threshold": 0,
+    "estimated_days_to_total_infection": 16.56940550807217,
+    "risk_trend": "Increasing"
+  }
+}
